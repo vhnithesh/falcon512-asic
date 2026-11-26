@@ -1,0 +1,1 @@
+falcon_keygen_nist part=xc7a100tftg256-2 period=10.00ns routed WNS=0.004ns WHS=0.059ns fmax=100.0MHz unrouted=0 LUT=40976 FF=13955 RAMB36=48 RAMB18=6 DSP=114

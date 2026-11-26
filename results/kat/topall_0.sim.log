@@ -1,0 +1,96 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Nov 26 15:55:11 2026
+# Process ID         : 11504
+# Current directory  : D:/falcon_vivado/falcon_vivado
+# Command line       : xsim.exe -log build/xsim/topall_0.sim.log -mode tcl -source {xsim.dir/snap_topall_0/xsim_script.tcl}
+# Log file           : D:/falcon_vivado/falcon_vivado/build/xsim/topall_0.sim.log
+# Journal file       : D:/falcon_vivado/falcon_vivado\xsim.jou
+# Running On         : Nithesh-Vh
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-12450H
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 12
+# Host memory        : 16890 MB
+# Swap memory        : 18253 MB
+# Total Virtual      : 35143 MB
+# Available Virtual  : 13377 MB
+#-----------------------------------------------------------
+source xsim.dir/snap_topall_0/xsim_script.tcl
+# xsim {snap_topall_0} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+KAT 0 keygen: PASS (out=2178 mism=0) 9810735 cycles
+KAT 0 sign:   PASS (len=656/656 mism=0 err=0) 2252785 cycles
+KAT 0 verify: PASS (ok=1) 24587 cycles
+KAT 0 verify tampered msg: PASS (ok=0)
+KAT 1 keygen: PASS (out=2178 mism=0) 10464286 cycles
+KAT 1 sign:   PASS (len=657/657 mism=0 err=0) 2247296 cycles
+KAT 1 verify: PASS (ok=1) 24678 cycles
+KAT 1 verify tampered msg: PASS (ok=0)
+KAT 2 keygen: PASS (out=2178 mism=0) 10061910 cycles
+KAT 2 sign:   PASS (len=659/659 mism=0 err=0) 2240179 cycles
+KAT 2 verify: PASS (ok=1) 24758 cycles
+KAT 2 verify tampered msg: PASS (ok=0)
+KAT 3 keygen: PASS (out=2178 mism=0) 11050412 cycles
+KAT 3 sign:   PASS (len=654/654 mism=0 err=0) 2252047 cycles
+KAT 3 verify: PASS (ok=1) 24783 cycles
+KAT 3 verify tampered msg: PASS (ok=0)
+KAT 4 keygen: PASS (out=2178 mism=0) 10732391 cycles
+KAT 4 sign:   PASS (len=651/651 mism=0 err=0) 2272977 cycles
+KAT 4 verify: PASS (ok=1) 24859 cycles
+KAT 4 verify tampered msg: PASS (ok=0)
+KAT 5 keygen: PASS (out=2178 mism=0) 12625496 cycles
+KAT 5 sign:   PASS (len=653/653 mism=0 err=0) 2251266 cycles
+KAT 5 verify: PASS (ok=1) 24919 cycles
+KAT 5 verify tampered msg: PASS (ok=0)
+KAT 6 keygen: PASS (out=2178 mism=0) 9793965 cycles
+KAT 6 sign:   PASS (len=652/652 mism=0 err=0) 2256327 cycles
+KAT 6 verify: PASS (ok=1) 25039 cycles
+KAT 6 verify tampered msg: PASS (ok=0)
+KAT 7 keygen: PASS (out=2178 mism=0) 9810759 cycles
+KAT 7 sign:   PASS (len=650/650 mism=0 err=0) 2225589 cycles
+KAT 7 verify: PASS (ok=1) 25071 cycles
+KAT 7 verify tampered msg: PASS (ok=0)
+KAT 8 keygen: PASS (out=2178 mism=0) 10279871 cycles
+KAT 8 sign:   PASS (len=653/653 mism=0 err=0) 2240947 cycles
+KAT 8 verify: PASS (ok=1) 25145 cycles
+KAT 8 verify tampered msg: PASS (ok=0)
+KAT 9 keygen: PASS (out=2178 mism=0) 10011864 cycles
+KAT 9 sign:   PASS (len=656/656 mism=0 err=0) 2254019 cycles
+KAT 9 verify: PASS (ok=1) 25236 cycles
+KAT 9 verify tampered msg: PASS (ok=0)
+KAT 10 keygen: PASS (out=2178 mism=0) 10715663 cycles
+KAT 10 sign:   PASS (len=653/653 mism=0 err=0) 2267786 cycles
+KAT 10 verify: PASS (ok=1) 25280 cycles
+KAT 10 verify tampered msg: PASS (ok=0)
+KAT 11 keygen: PASS (out=2178 mism=0) 12675793 cycles
+KAT 11 sign:   PASS (len=657/657 mism=0 err=0) 2256147 cycles
+KAT 11 verify: PASS (ok=1) 25451 cycles
+KAT 11 verify tampered msg: PASS (ok=0)
+KAT 12 keygen: PASS (out=2178 mism=0) 12341170 cycles
+KAT 12 sign:   PASS (len=656/656 mism=0 err=0) 2254280 cycles
+KAT 12 verify: PASS (ok=1) 25470 cycles
+KAT 12 verify tampered msg: PASS (ok=0)
+KAT 13 keygen: PASS (out=2178 mism=0) 10966787 cycles
+KAT 13 sign:   PASS (len=656/656 mism=0 err=0) 2229164 cycles
+KAT 13 verify: PASS (ok=1) 25556 cycles
+KAT 13 verify tampered msg: PASS (ok=0)
+KAT 14 keygen: PASS (out=2178 mism=0) 10028565 cycles
+KAT 14 sign:   PASS (len=654/654 mism=0 err=0) 2258806 cycles
+KAT 14 verify: PASS (ok=1) 25646 cycles
+KAT 14 verify tampered msg: PASS (ok=0)
+framing error (msg_len=0): PASS (err=4 ok=0)
+verify after recovery: PASS
+TOP_KAT_RESULT vectors=0..14 modes=7 pass=62 fail=0
+ALL PASS
+$finish called at time : 1959115790 ns : File "D:/falcon_vivado/falcon_vivado/sim/top/tb_falcon512_top.v" Line 146
+run: Time (s): cpu = 00:00:05 ; elapsed = 05:15:16 . Memory (MB): peak = 229.410 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 24864 KB (Peak: 24864 KB), Simulation CPU Usage: 10318265 ms
+INFO: [Common 17-206] Exiting xsim at Thu Nov 26 21:10:29 2026...

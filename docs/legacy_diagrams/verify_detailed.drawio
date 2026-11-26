@@ -1,0 +1,222 @@
+<mxfile host="Electron" modified="2026-09-08T15:55:00.000Z" agent="Antigravity" version="21.0.0" type="device">
+  <diagram id="Falcon512_Verify_Detailed" name="Falcon-512 Verify Detailed Hardware Architecture">
+    <mxGraphModel dx="2400" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2400" pageHeight="1400" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- MASTER FRAME -->
+        <mxCell id="c_master" value="" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#CBD5E1;strokeWidth=1.5;fillColor=#F8FAFC;arcSize=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="2360" height="1360" as="geometry" />
+        </mxCell>
+        <mxCell id="t_main" value="FALCON-512 COMPLETE SIGNATURE VERIFICATION HARDWARE ARCHITECTURE (DETAILED PIPELINE)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="35" width="1300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t_sub" value="Ultra-Low-Latency Integer NTT Verifier (179.37 us @ 100 MHz, 8615 LUTs): Golomb-Rice Decompressor &amp; SHAKE-256 HTP -&gt; Dual-Channel NTT Convolver -&gt; Pointwise Montgomery Mult -&gt; INTT -&gt; Centered Reduction -&gt; Euclidean Norm Bound Checker" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontStyle=2;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="65" width="1600" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- SECTION 1: INGESTION & DECOMPRESSION ENGINE -->
+        <mxCell id="grp_decomp" value="1. SIGNATURE INGESTION &amp; GOLOMB-RICE DECOMPRESSOR (sig_decompress.v)" style="swimlane;fontFamily=Helvetica;fontSize=13;fontStyle=1;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#EFF6FF;fontColor=#1E40AF;rounded=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="110" width="460" height="580" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d_sig_in" value="Signature Byte Stream (sig_byte[7:0])&#xa;Header Byte (0x39 / 0x29) + 40B Salt + Payload" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#475569;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#0F172A;" vertex="1" parent="grp_decomp">
+          <mxGeometry x="30" y="45" width="400" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d_salt_buf" value="40-Byte Salt Extraction Buffer (salt_buf)&#xa;40 x 8-bit Distributed RAM Array&#xa;Latches salt for concurrent SHAKE-256 hashing" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#D97706;strokeWidth=1.5;fillColor=#FFFBEB;fontColor=#92400E;" vertex="1" parent="grp_decomp">
+          <mxGeometry x="30" y="120" width="400" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d_bit_shifter" value="32-bit Variable Bit-Shifter &amp; FIFO Window&#xa;Maintains continuous alignment across byte boundaries&#xa;Extracts unary prefix codes and k-bit remainders" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#1E40AF;" vertex="1" parent="grp_decomp">
+          <mxGeometry x="30" y="220" width="400" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d_decoder" value="Golomb-Rice Decoding Logic:&#xa;Quotient q_val = CountLeadingZeros(bit_window)&#xa;Remainder r_val = bit_window[k-1:0]&#xa;Reconstructed Mag = (q_val &lt;&lt; 7) | r_val&#xa;Sign bit application -&gt; signed s2[i] in [-2047, 2047]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=0;strokeColor=#059669;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#065F46;" vertex="1" parent="grp_decomp">
+          <mxGeometry x="30" y="330" width="400" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d_s2_bram" value="s2 Signature BRAM (s2_mem)&#xa;512 x 13-bit Signed Synchronous Block RAM&#xa;Holds decoded s2 vector for NTT &amp; Norm Evaluation" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#D97706;strokeWidth=1.5;fillColor=#FFFBEB;fontColor=#92400E;" vertex="1" parent="grp_decomp">
+          <mxGeometry x="30" y="455" width="400" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- SECTION 2: VERIFICATION CONTROL FSM -->
+        <mxCell id="grp_vfsm" value="2. VERIFIER SEQUENCING &amp; STATE MACHINE (falcon_verify_ntt.v)" style="swimlane;fontFamily=Helvetica;fontSize=13;fontStyle=1;strokeColor=#475569;strokeWidth=1.5;fillColor=#F8FAFC;fontColor=#0F172A;rounded=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="720" width="460" height="630" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vfsm_st" value="24-State Verifier Hardware Execution Pipeline:&#xa;&#xa;S_IDLE          - Await start trigger&#xa;S_HDR           - Parse &amp; validate 1-byte header&#xa;S_SALT_WAIT     - Receive 40-byte salt stream&#xa;S_SALT          - Buffer salt into distributed RAM&#xa;S_WAIT_FE       - Await SHAKE HTP &amp; s2 decompressor&#xa;S_LOAD_H_PRE    - Prepare public key h reading&#xa;S_LOAD_H        - Transfer h into NTT working RAM&#xa;S_NTT_H         - Compute Integer NTT(h) mod 12289&#xa;S_WAIT_NTT_H    - Await NTT(h) completion&#xa;S_COPY_H_B_*    - Latch NTT(h) into RAM B&#xa;S_LOAD_S2_PRE   - Prepare s2 reading from decompressor&#xa;S_LOAD_S2       - Transfer s2 into NTT RAM A&#xa;S_NTT_S2        - Compute Integer NTT(s2) mod 12289&#xa;S_WAIT_NTT_S2   - Await NTT(s2) completion&#xa;S_PWM           - Pointwise Montgomery Mult (s2_hat * h_hat)&#xa;S_WAIT_PWM      - Latch product vector p_hat&#xa;S_START_INTT    - Trigger Inverse NTT on p_hat&#xa;S_WAIT_INTT     - Await INTT completion (recovers p)&#xa;S_NORM_READ     - Read c[i], p[i], s2[i] concurrently&#xa;S_NORM_ACC      - Compute s1, center mod q, accumulate norm&#xa;S_DONE          - Assert done and valid_out flag" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fontFamily=Courier New;fontSize=10;fontStyle=0;strokeColor=#475569;strokeWidth=1;fillColor=#FFFFFF;fontColor=#0F172A;align=left;spacingLeft=15;" vertex="1" parent="grp_vfsm">
+          <mxGeometry x="25" y="45" width="410" height="560" as="geometry" />
+        </mxCell>
+
+        <!-- SECTION 3: HASH CHALLENGE SUBSYSTEM -->
+        <mxCell id="grp_vhtp" value="3. HASH CHALLENGE POINT ENGINE (hash_to_point.v)" style="swimlane;fontFamily=Helvetica;fontSize=13;fontStyle=1;strokeColor=#7C3AED;strokeWidth=1.5;fillColor=#F5F3FF;fontColor=#5B21B6;rounded=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="540" y="110" width="840" height="580" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vh_msg_in" value="Message Byte Stream (msg_byte[7:0])&#xa;Pipelined streaming input handshake" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#475569;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#0F172A;" vertex="1" parent="grp_vhtp">
+          <mxGeometry x="30" y="45" width="370" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vh_keccak" value="SHAKE-256 Squeeze Core (Keccak-f[1600])&#xa;Absorbs salt || message string&#xa;Computes continuous pseudo-random squeeze output" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#7C3AED;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#5B21B6;" vertex="1" parent="grp_vhtp">
+          <mxGeometry x="430" y="45" width="380" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vh_rej" value="Modulo-12289 Rejection Engine&#xa;Extracts 16-bit squeezed candidate words&#xa;Rejection Threshold: word &lt; 61445 (5 * 12289)&#xa;c[i] = word mod 12289 (Exact uniform distribution in Z_q)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=0;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#EFF6FF;fontColor=#1E40AF;" vertex="1" parent="grp_vhtp">
+          <mxGeometry x="30" y="160" width="780" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vh_cmem" value="Challenge Vector BRAM (c_mem)&#xa;512 x 14-bit Synchronous Block RAM&#xa;Holds hashed challenge vector c in Z_q^{512} for s1 recovery" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#D97706;strokeWidth=1.5;fillColor=#FFFBEB;fontColor=#92400E;" vertex="1" parent="grp_vhtp">
+          <mxGeometry x="30" y="275" width="780" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vh_pk_in" value="Public Key BRAM Interface&#xa;pk_addr[8:0], pk_wdata[13:0], pk_we&#xa;Buffers public key polynomial h(x) in Z_q^{512}" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#475569;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#0F172A;" vertex="1" parent="grp_vhtp">
+          <mxGeometry x="30" y="390" width="780" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- SECTION 4: INTEGER NTT ARITHMETIC CONVOLUTION -->
+        <mxCell id="grp_vntt" value="4. HIGH-SPEED INTEGER NTT POLYNOMIAL MULTIPLIER (ntt_engine.v)" style="swimlane;fontFamily=Helvetica;fontSize=13;fontStyle=1;strokeColor=#0891B2;strokeWidth=1.5;fillColor=#ECFEFF;fontColor=#0E7490;rounded=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="540" y="720" width="840" height="630" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vn_twiddle" value="NTT Twiddle ROM (ntt_twiddle_512.mem)&#xa;512 x 14-bit Powers of Primitive 1024-th Root of Unity&#xa;Provides omega^k for Forward NTT and omega^(-k) for INTT" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#0891B2;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#0E7490;" vertex="1" parent="grp_vntt">
+          <mxGeometry x="30" y="45" width="370" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vn_ram_work" value="Dual-Port Working BRAMs (Ping-Pong Architecture)&#xa;RAM A: 512 x 14-bit (s2 polynomial / INTT result)&#xa;RAM B: 512 x 14-bit (h polynomial storage)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#D97706;strokeWidth=1.5;fillColor=#FFFBEB;fontColor=#92400E;" vertex="1" parent="grp_vntt">
+          <mxGeometry x="430" y="45" width="380" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vn_butterfly" value="Montgomery Cooley-Tukey Radix-2 Butterfly Engine&#xa;u_mm1, u_mm2: High-Speed Montgomery Multipliers (14-bit DSP)&#xa;u_add, u_sub: Modulo-12289 Adder &amp; Subtractor Core" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#0891B2;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#0E7490;" vertex="1" parent="grp_vntt">
+          <mxGeometry x="30" y="160" width="780" height="95" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vn_pwm" value="Pointwise Montgomery Multiplier (PWM Stage)&#xa;Computes frequency-domain convolution:&#xa;p_hat[i] = NTT(s2)[i] * NTT(h)[i] * R^(-1) mod 12289&#xa;Single-cycle streaming DSP execution across 512 indices" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#EFF6FF;fontColor=#1E40AF;" vertex="1" parent="grp_vntt">
+          <mxGeometry x="30" y="285" width="780" height="95" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vn_intt" value="Inverse NTT Engine (INTT Stage)&#xa;Gentleman-Sande Radix-2 Decimation-in-Frequency Butterfly&#xa;Scales by 1/N = 512^(-1) mod 12289 = 12265&#xa;Reconstructs integer product polynomial p(x) = s2(x) * h(x) mod (x^512+1)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#0891B2;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#0E7490;" vertex="1" parent="grp_vntt">
+          <mxGeometry x="30" y="410" width="780" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- SECTION 5: RECONSTRUCTION, CENTERING & NORM EVALUATOR -->
+        <mxCell id="grp_vnorm" value="5. RECONSTRUCTION, CENTERING &amp; EUCLIDEAN NORM VERDICT" style="swimlane;fontFamily=Helvetica;fontSize=13;fontStyle=1;strokeColor=#059669;strokeWidth=1.5;fillColor=#ECFDF5;fontColor=#065F46;rounded=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="110" width="940" height="1240" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vr_recon" value="s1 Polynomial Recovery &amp; Modulo Arithmetic:&#xa;s1[i] = (c[i] - p[i] + 12289) mod 12289&#xa;Combines hashed point c with polynomial convolution p" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#1E40AF;" vertex="1" parent="grp_vnorm">
+          <mxGeometry x="30" y="45" width="880" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vr_center" value="Centered Modulo Reduction [-6144, 6144]:&#xa;if (s1[i] &gt; 6144) s1_centered[i] = s1[i] - 12289&#xa;else              s1_centered[i] = s1[i]&#xa;Signed 13-bit Two&#39;s Complement Canonical Representation" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#475569;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#0F172A;" vertex="1" parent="grp_vnorm">
+          <mxGeometry x="30" y="160" width="880" height="95" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vr_dsp_sq" value="Dual Pipelined DSP Square Multipliers&#xa;Channel 1: sq_s1 = s1_centered[i] * s1_centered[i] (13-bit signed square)&#xa;Channel 2: sq_s2 = s2_mem[i]      * s2_mem[i]      (13-bit signed square)&#xa;Absorbed into DSP48E1 primitives" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#059669;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#065F46;" vertex="1" parent="grp_vnorm">
+          <mxGeometry x="30" y="285" width="880" height="95" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vr_accum" value="32-bit Euclidean Norm Accumulator&#xa;norm_sum &lt;= norm_sum + sq_s1 + sq_s2&#xa;Iterates synchronously across all 512 coefficient indices" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#059669;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#065F46;" vertex="1" parent="grp_vnorm">
+          <mxGeometry x="30" y="410" width="880" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vr_bound" value="NIST Bound Comparator &amp; Decision Logic:&#xa;Parameter SIG_BOUND = 34034726 (for Falcon-512)&#xa;Decision Rule: (norm_sum &lt;= 34034726) ? VALID : INVALID&#xa;Immediate rejection flag latch if partial accumulation exceeds bound" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#EFF6FF;fontColor=#1E40AF;" vertex="1" parent="grp_vnorm">
+          <mxGeometry x="30" y="525" width="880" height="95" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vr_out_verdict" value="FINAL VERIFICATION VERDICT REGISTERS&#xa;valid_out : 1 = VALID SIGNATURE | 0 = FORGERY / INVALID&#xa;done      : 1-cycle completion pulse&#xa;Latency   : 17,937 clock cycles (179.37 us @ 100 MHz)" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=13;fontStyle=1;strokeColor=#059669;strokeWidth=2.5;fillColor=#ECFDF5;fontColor=#065F46;" vertex="1" parent="grp_vnorm">
+          <mxGeometry x="190" y="660" width="560" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- DETAILED CONNECTORS -->
+        <mxCell id="vde_sig_salt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="d_sig_in" target="d_salt_buf" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vde_sig_shift" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="d_salt_buf" target="d_bit_shifter" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vde_shift_dec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#2563EB;" edge="1" source="d_bit_shifter" target="d_decoder" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vde_dec_s2bram" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#059669;" edge="1" source="d_decoder" target="d_s2_bram" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Salt to Keccak -->
+        <mxCell id="vde_salt_keccak" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#7C3AED;" edge="1" source="d_salt_buf" target="vh_keccak" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="480, 270", "510, 270", "510, 200" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="vde_msg_keccak" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="vh_msg_in" target="vh_keccak" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vde_keccak_rej" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#7C3AED;" edge="1" source="vh_keccak" target="vh_rej" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vde_rej_cmem" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#2563EB;" edge="1" source="vh_rej" target="vh_cmem" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- S2 and PK to NTT -->
+        <mxCell id="vde_s2_ntt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#2563EB;" edge="1" source="d_s2_bram" target="vn_butterfly" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="480, 610", "520, 610", "520, 930" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="vde_pk_ntt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="vh_pk_in" target="vn_butterfly" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="930, 610", "930, 930" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="vde_bf_pwm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#0891B2;" edge="1" source="vn_butterfly" target="vn_pwm" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vde_pwm_intt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#0891B2;" edge="1" source="vn_pwm" target="vn_intt" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- INTT product to Recon -->
+        <mxCell id="vde_intt_recon" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#0891B2;" edge="1" source="vn_intt" target="vr_recon" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="1350, 1180", "1390, 1180", "1390, 200" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- c_mem to Recon -->
+        <mxCell id="vde_cmem_recon" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#D97706;" edge="1" source="vh_cmem" target="vr_recon" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="1350, 430", "1390, 430", "1390, 200" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="vde_recon_center" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#2563EB;" edge="1" source="vr_recon" target="vr_center" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vde_center_sq" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="vr_center" target="vr_dsp_sq" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vde_sq_accum" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#059669;" edge="1" source="vr_dsp_sq" target="vr_accum" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vde_accum_bound" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#059669;" edge="1" source="vr_accum" target="vr_bound" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vde_bound_verdict" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2.5;strokeColor=#059669;" edge="1" source="vr_bound" target="vr_out_verdict" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

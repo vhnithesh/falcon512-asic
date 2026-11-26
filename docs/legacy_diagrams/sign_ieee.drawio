@@ -1,0 +1,203 @@
+<mxfile host="Electron" modified="2026-09-08T15:40:00.000Z" agent="Antigravity" version="21.0.0" type="device">
+  <diagram id="Falcon512_Sign_IEEE" name="Falcon-512 Sign IEEE Architecture">
+    <mxGraphModel dx="1450" dy="450" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1450" pageHeight="450" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- BOUNDING FRAME / TITLE -->
+        <mxCell id="frame" value="" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#CBD5E1;strokeWidth=1;fillColor=#F8FAFC;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1430" height="430" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Fig. 2. Falcon-512 Microsecond Signature Generation Architecture (IEEE 1450x450 Layout)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="25" y="18" width="620" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- INPUT: MSG & SALT -->
+        <mxCell id="in_msg" value="Message &amp; Salt&#xa;(Byte Stream)" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#475569;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="25" y="185" width="100" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- STAGE 1: HASH TO POINT -->
+        <mxCell id="b_htp" value="Hash-to-Point&#xa;(SHAKE-256 Core)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#7C3AED;strokeWidth=1.5;fillColor=#F5F3FF;fontColor=#5B21B6;" vertex="1" parent="1">
+          <mxGeometry x="150" y="180" width="125" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- STAGE 2: NEGACYCLIC TWIST & FORWARD FFT -->
+        <mxCell id="grp_fft" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeColor=#94A3B8;strokeWidth=1;fillColor=#F1F5F9;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="300" y="160" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_fft" value="SPECTRAL TRANSFORMATION" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="310" y="165" width="170" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="b_twist" value="Negacyclic Twist&#xa;(FP64 Twiddles)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=10;fontStyle=1;strokeColor=#0891B2;strokeWidth=1.5;fillColor=#ECFEFF;fontColor=#0E7490;" vertex="1" parent="1">
+          <mxGeometry x="310" y="185" width="95" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="b_fft" value="Radix-2 FFT&#xa;(Split-Complex)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=10;fontStyle=1;strokeColor=#0891B2;strokeWidth=1.5;fillColor=#ECFEFF;fontColor=#0E7490;" vertex="1" parent="1">
+          <mxGeometry x="415" y="185" width="95" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- STAGE 3: POINTWISE TARGET TRANSFORM -->
+        <mxCell id="b_pt" value="Pointwise LDL&#xa;Target Transform&#xa;(f, g, F, G Basis)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#EFF6FF;fontColor=#1E40AF;" vertex="1" parent="1">
+          <mxGeometry x="545" y="175" width="125" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- KEY & TREE MEMORIES (UPPER) -->
+        <mxCell id="b_tree_mem" value="Falcon Tree &amp; Key BRAMs&#xa;L-Matrix &amp; Leaf Sigmas (128-bit)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=10;fontStyle=1;strokeColor=#D97706;strokeWidth=1.5;fillColor=#FFFBEB;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="690" y="65" width="280" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- STAGE 4: FFSAMPLING CORE & FAST SAMPLER_Z -->
+        <mxCell id="grp_ffs" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeColor=#2563EB;strokeWidth=1;fillColor=#EFF6FF;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="690" y="145" width="280" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_ffs" value="FAST FOURIER SAMPLING ENGINE" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#1E40AF;" vertex="1" parent="1">
+          <mxGeometry x="700" y="150" width="190" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ffs_stack" value="FFSampling&#xa;Stack Machine&#xa;(Tree Traverse)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=10;fontStyle=1;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#1E40AF;" vertex="1" parent="1">
+          <mxGeometry x="705" y="175" width="115" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="b_sampler_z" value="Parallel RCDT&#xa;Sampler-Z&#xa;(4-Cycle Latency)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=10;fontStyle=1;strokeColor=#059669;strokeWidth=1.5;fillColor=#ECFDF5;fontColor=#065F46;" vertex="1" parent="1">
+          <mxGeometry x="840" y="175" width="115" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- STAGE 5: INVERSE FFT & I-TWIST -->
+        <mxCell id="grp_ifft" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeColor=#94A3B8;strokeWidth=1;fillColor=#F1F5F9;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="995" y="160" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_ifft" value="INVERSE RECONSTRUCTION" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="165" width="170" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ifft" value="Inverse FFT&#xa;(Split-Complex)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=10;fontStyle=1;strokeColor=#0891B2;strokeWidth=1.5;fillColor=#ECFEFF;fontColor=#0E7490;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="185" width="95" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="b_itwist" value="Inverse Twist&#xa;(s1, s2 Coeffs)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=10;fontStyle=1;strokeColor=#0891B2;strokeWidth=1.5;fillColor=#ECFEFF;fontColor=#0E7490;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="185" width="95" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- STAGE 6: NORM CHECK & COMPRESSOR -->
+        <mxCell id="b_ncc" value="Norm Check &amp;&#xa;Golomb-Rice Encoder&#xa;(||s||^2 &lt;= 34034726)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#EFF6FF;fontColor=#1E40AF;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="170" width="140" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- OUTPUT: SIGNATURE STREAM -->
+        <mxCell id="out_sig" value="Valid Signature&#xa;(576 Bytes)" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#059669;strokeWidth=1.5;fillColor=#ECFDF5;fontColor=#065F46;" vertex="1" parent="1">
+          <mxGeometry x="1255" y="300" width="110" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ENTROPY PRNG (LOWER) -->
+        <mxCell id="b_entropy" value="Galois LFSR &amp; Entropy Pool&#xa;(64-bit Parallel Output Buffer)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=10;fontStyle=1;strokeColor=#7C3AED;strokeWidth=1.5;fillColor=#F5F3FF;fontColor=#5B21B6;" vertex="1" parent="1">
+          <mxGeometry x="720" y="320" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECTORS -->
+        <mxCell id="e_msg_htp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="in_msg" target="b_htp" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_msg_htp_lbl" value="msg, salt" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e_msg_htp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_htp_twist" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_htp" target="b_twist" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_htp_twist_lbl" value="c[512]" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e_htp_twist">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_twist_fft" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#0891B2;" edge="1" source="b_twist" target="b_fft" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_fft_pt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_fft" target="b_pt" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fft_pt_lbl" value="FFT(c)" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e_fft_pt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_pt_ffs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_pt" target="b_ffs_stack" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pt_ffs_lbl" value="t0, t1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e_pt_ffs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Tree to FFS -->
+        <mxCell id="e_tree_ffs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#D97706;" edge="1" source="b_tree_mem" target="b_ffs_stack" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tree_ffs_lbl" value="L, sigma" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#D97706;" vertex="1" connectable="0" parent="e_tree_ffs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- FFS stack to SamplerZ -->
+        <mxCell id="e_stack_smp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#2563EB;" edge="1" source="b_ffs_stack" target="b_sampler_z" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_stack_smp_lbl" value="mu, sigma" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#2563EB;" vertex="1" connectable="0" parent="e_stack_smp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Entropy to SamplerZ -->
+        <mxCell id="e_ent_smp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#7C3AED;" edge="1" source="b_entropy" target="b_sampler_z" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="897, 300", "897, 260" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ent_smp_lbl" value="entropy" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#7C3AED;" vertex="1" connectable="0" parent="e_ent_smp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- SamplerZ return to Stack -->
+        <mxCell id="e_smp_stack" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#059669;" edge="1" source="b_sampler_z" target="b_ffs_stack" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="897, 275", "762, 275" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_smp_stack_lbl" value="z" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#059669;" vertex="1" connectable="0" parent="e_smp_stack">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- FFS to IFFT -->
+        <mxCell id="e_ffs_ifft" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_sampler_z" target="b_ifft" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="975, 217", "975, 217" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ffs_ifft_lbl" value="z0, z1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e_ffs_ifft">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_ifft_itwist" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#0891B2;" edge="1" source="b_ifft" target="b_itwist" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_itwist_ncc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_itwist" target="b_ncc" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_itwist_ncc_lbl" value="s1, s2" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e_itwist_ncc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_ncc_out" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#059669;" edge="1" source="b_ncc" target="out_sig" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ncc_out_lbl" value="valid" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#059669;" vertex="1" connectable="0" parent="e_ncc_out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Retry from NCC to HTP on norm failure -->
+        <mxCell id="e_retry_ncc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#EF4444;dashed=1;" edge="1" source="b_ncc" target="b_htp" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="1310, 400", "212, 400" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_retry_ncc_lbl" value="norm failed (retry)" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#EF4444;fontStyle=1;" vertex="1" connectable="0" parent="e_retry_ncc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

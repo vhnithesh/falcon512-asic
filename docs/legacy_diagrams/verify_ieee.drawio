@@ -1,0 +1,200 @@
+<mxfile host="Electron" modified="2026-09-08T15:50:00.000Z" agent="Antigravity" version="21.0.0" type="device">
+  <diagram id="Falcon512_Verify_IEEE" name="Falcon-512 Verify IEEE Architecture">
+    <mxGraphModel dx="1450" dy="450" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1450" pageHeight="450" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- BOUNDING FRAME / TITLE -->
+        <mxCell id="frame" value="" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#CBD5E1;strokeWidth=1;fillColor=#F8FAFC;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1430" height="430" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Fig. 3. Falcon-512 High-Speed Signature Verification Architecture (IEEE 1450x450 Layout)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="25" y="18" width="620" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- INPUTS: SIGNATURE & MESSAGE -->
+        <mxCell id="in_sig" value="Signature Input&#xa;(Header + Salt + s2)" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#475569;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="100" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="in_msg" value="Message Input&#xa;(Byte Stream)" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#475569;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="270" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- STAGE 1A: SALT & DECOMPRESS -->
+        <mxCell id="b_decomp" value="Golomb-Rice&#xa;Decompressor&#xa;(Decodes s2[512])" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#EFF6FF;fontColor=#1E40AF;" vertex="1" parent="1">
+          <mxGeometry x="190" y="90" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- STAGE 1B: HASH TO POINT -->
+        <mxCell id="b_htp" value="Hash-to-Point&#xa;(SHAKE-256 Core)&#xa;c[512] in Z_q" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#7C3AED;strokeWidth=1.5;fillColor=#F5F3FF;fontColor=#5B21B6;" vertex="1" parent="1">
+          <mxGeometry x="190" y="260" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- BRAM MEMORIES -->
+        <mxCell id="b_ram_s2" value="s2 Storage BRAM&#xa;(512 x 13-bit)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=10;fontStyle=1;strokeColor=#D97706;strokeWidth=1.5;fillColor=#FFFBEB;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="360" y="100" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ram_c" value="c Storage BRAM&#xa;(512 x 14-bit)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=10;fontStyle=1;strokeColor=#D97706;strokeWidth=1.5;fillColor=#FFFBEB;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="360" y="270" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- PUBLIC KEY INPUT (TOP) -->
+        <mxCell id="in_pk" value="Public Key h&#xa;(512 x 14-bit)" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;strokeColor=#475569;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="520" y="55" width="100" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- STAGE 2: DUAL-CHANNEL NTT ENGINE -->
+        <mxCell id="grp_ntt" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeColor=#94A3B8;strokeWidth=1;fillColor=#F1F5F9;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="515" y="120" width="275" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_ntt" value="INTEGER NTT POLYNOMIAL CONVOLUTION" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=9;fontStyle=1;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="525" y="125" width="240" height="15" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b_ntt" value="Dual-Path NTT Core&#xa;(NTT_s2 &amp; NTT_h)&#xa;Radix-2 Butterfly" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#0891B2;strokeWidth=1.5;fillColor=#ECFEFF;fontColor=#0E7490;" vertex="1" parent="1">
+          <mxGeometry x="530" y="150" width="130" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b_pwm" value="Pointwise Multiplier&#xa;&amp; Montgomery Mod&#xa;p_hat = s2 * h mod q" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=10;fontStyle=1;strokeColor=#0891B2;strokeWidth=1.5;fillColor=#ECFEFF;fontColor=#0E7490;" vertex="1" parent="1">
+          <mxGeometry x="675" y="150" width="105" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- STAGE 3: INTT ENGINE -->
+        <mxCell id="b_intt" value="Inverse NTT Core&#xa;p = INTT(p_hat)&#xa;Scaled by 1/N mod q" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#0891B2;strokeWidth=1.5;fillColor=#ECFEFF;fontColor=#0E7490;" vertex="1" parent="1">
+          <mxGeometry x="825" y="155" width="135" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- STAGE 4: RECONSTRUCTION & CENTERING -->
+        <mxCell id="b_recon" value="s1 Reconstruction &amp;&#xa;Centered Reduction&#xa;s1 = (c - p) mod q" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#EFF6FF;fontColor=#1E40AF;" vertex="1" parent="1">
+          <mxGeometry x="995" y="155" width="135" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- STAGE 5: EUCLIDEAN NORM BOUND EVALUATION -->
+        <mxCell id="b_norm" value="Euclidean Norm Bound&#xa;sum(s1[i]^2 + s2[i]^2)&#xa;&lt;= 34034726" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#EFF6FF;fontColor=#1E40AF;" vertex="1" parent="1">
+          <mxGeometry x="1165" y="155" width="135" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- OUTPUT: VERDICT -->
+        <mxCell id="out_valid" value="VERDICT:&#xa;VALID (1) / FAIL (0)" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#059669;strokeWidth=2;fillColor=#ECFDF5;fontColor=#065F46;" vertex="1" parent="1">
+          <mxGeometry x="1325" y="165" width="105" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECTORS -->
+        <mxCell id="ve_sig_dc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="in_sig" target="b_decomp" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ve_sig_dc_lbl" value="s2 bytes" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="ve_sig_dc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Salt extraction to HTP -->
+        <mxCell id="ve_salt_htp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="in_sig" target="b_htp" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="90, 240", "190, 240", "190, 280" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ve_salt_htp_lbl" value="salt" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="ve_salt_htp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ve_msg_htp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="in_msg" target="b_htp" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ve_msg_htp_lbl" value="message" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="ve_msg_htp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ve_dc_s2ram" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_decomp" target="b_ram_s2" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ve_dc_s2ram_lbl" value="s2" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="ve_dc_s2ram">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ve_htp_cram" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_htp" target="b_ram_c" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ve_htp_cram_lbl" value="c" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="ve_htp_cram">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- S2 to NTT -->
+        <mxCell id="ve_s2_ntt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_ram_s2" target="b_ntt" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="500, 130", "500, 180" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ve_s2_ntt_lbl" value="s2" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="ve_s2_ntt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PK to NTT -->
+        <mxCell id="ve_pk_ntt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="in_pk" target="b_ntt" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="570, 110", "570, 150" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ve_pk_ntt_lbl" value="h" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="ve_pk_ntt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ve_ntt_pwm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#0891B2;" edge="1" source="b_ntt" target="b_pwm" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ve_ntt_pwm_lbl" value="NTT(s2), NTT(h)" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=9;fontColor=#0891B2;" vertex="1" connectable="0" parent="ve_ntt_pwm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ve_pwm_intt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_pwm" target="b_intt" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ve_pwm_intt_lbl" value="p_hat" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="ve_pwm_intt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ve_intt_recon" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_intt" target="b_recon" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ve_intt_recon_lbl" value="p" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="ve_intt_recon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- c to Recon -->
+        <mxCell id="ve_c_recon" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_ram_c" target="b_recon" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="480, 300", "975, 300", "975, 215" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ve_c_recon_lbl" value="c" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="ve_c_recon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ve_recon_norm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_recon" target="b_norm" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ve_recon_norm_lbl" value="s1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="ve_recon_norm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- s2 directly to Norm -->
+        <mxCell id="ve_s2_norm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#D97706;dashed=1;" edge="1" source="b_ram_s2" target="b_norm" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="450, 80", "1140, 80", "1140, 185" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ve_s2_norm_lbl" value="s2" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#D97706;" vertex="1" connectable="0" parent="ve_s2_norm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ve_norm_verdict" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#059669;" edge="1" source="b_norm" target="out_valid" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ve_norm_verdict_lbl" value="valid" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#059669;" vertex="1" connectable="0" parent="ve_norm_verdict">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

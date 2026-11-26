@@ -1,0 +1,10 @@
+src/common/hash_to_point.v
+src/common/keccak_f1600.v
+src/common/modq_arith.v
+src/common/ntt_engine.v
+src/common/shake256_core.v
+src/verify/falcon_verify_ntt.v
+src/verify/sig_decompress.v
+src/verify/pk_decode.v
+src/verify/falcon_verify_nist_top.v
+sim/verify/tb_verify_kat_all.v

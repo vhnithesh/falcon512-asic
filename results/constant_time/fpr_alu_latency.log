@@ -1,0 +1,63 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Wed Nov 25 12:29:03 2026
+# Process ID         : 28664
+# Current directory  : D:/falcon_vivado/falcon_vivado
+# Command line       : xsim.exe -log build/xsim/ct_fpr.sim.log -mode tcl -source {xsim.dir/snap_ct_fpr/xsim_script.tcl}
+# Log file           : D:/falcon_vivado/falcon_vivado/build/xsim/ct_fpr.sim.log
+# Journal file       : D:/falcon_vivado/falcon_vivado\xsim.jou
+# Running On         : Nithesh-Vh
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-12450H
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 12
+# Host memory        : 16890 MB
+# Swap memory        : 18253 MB
+# Total Virtual      : 35143 MB
+# Available Virtual  : 20945 MB
+#-----------------------------------------------------------
+source xsim.dir/snap_ct_fpr/xsim_script.tcl
+# xsim {snap_ct_fpr} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+op 0: 3361 vectors, 0 fail
+op 1: 3361 vectors, 0 fail
+op 2: 3361 vectors, 0 fail
+op 3: 3288 vectors, 0 fail
+op 4: 3012 vectors, 0 fail
+op 5: 3016 vectors, 0 fail
+op 6: 3016 vectors, 0 fail
+op 7: 3016 vectors, 0 fail
+op 8: 3016 vectors, 0 fail
+op 9: 3019 vectors, 0 fail
+op 10: 3019 vectors, 0 fail
+op 11: 19 vectors, 0 fail
+op 12: 3000 vectors, 0 fail
+op 13: 3000 vectors, 0 fail
+op 14: 3000 vectors, 0 fail
+FPR_LAT op 0: min=9 max=9          
+FPR_LAT op 1: min=9 max=9          
+FPR_LAT op 2: min=9 max=9          
+FPR_LAT op 3: min=57 max=57          
+FPR_LAT op 4: min=56 max=56          
+FPR_LAT op 5: min=9 max=9          
+FPR_LAT op 6: min=9 max=9          
+FPR_LAT op 7: min=9 max=9          
+FPR_LAT op 8: min=9 max=9          
+FPR_LAT op 9: min=9 max=9          
+FPR_LAT op 10: min=9 max=9          
+FPR_LAT op 11: min=9 max=9          
+FPR_LAT op 12: min=110 max=110          
+FPR_LAT op 13: min=9 max=9          
+FPR_ALU_RESULT vectors=43504 fail=0 latency_variable_ops=0
+ALL PASS
+$finish called at time : 14904310 ns : File "D:/falcon_vivado/falcon_vivado/sim/sign/tb_fpr_alu.v" Line 65
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:38 . Memory (MB): peak = 230.406 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 19552 KB (Peak: 19552 KB), Simulation CPU Usage: 25733 ms
+INFO: [Common 17-206] Exiting xsim at Wed Nov 25 12:29:45 2026...

@@ -1,0 +1,9 @@
+PASS  reg_verify_kat  KAT_VERIFY_RESULT vectors=0..99 pass=507 fail=0 avg_accept_tail_cycles=20870
+PASS  reg_decomp  DECOMP_RESULT cases=30 fail=0
+PASS  reg_fpr_alu  FPR_ALU_RESULT vectors=43504 fail=0 latency_variable_ops=0
+PASS  reg_prng  PRNG_RESULT ops=4000 fail=0 refill_stalls=0
+PASS  reg_samplerz  SAMPLERZ_RESULT samples=3000 fail=0 avg_cycles=606
+PASS  reg_fpoly_trace  FPOLY_TRACE_RESULT commands=9258 fail=0 s2_mismatch=0 engine_cycles=2176646
+PASS  reg_kg_trace  KG_SOLVER_TRACE_RESULT commands=4269 fail=0 aborted=0 FG_mismatch=0 cycles=9517421
+PASS  reg_sign_kat  SIGN_KAT_RESULT vectors=0..0 pass=1 fail=0
+PASS  reg_keygen_kat  KEYGEN_KAT_RESULT vectors=0..0 pass=1 fail=0 hung=0 avg_cycles=9810675

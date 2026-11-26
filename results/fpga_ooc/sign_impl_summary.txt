@@ -1,0 +1,1 @@
+falcon_sign_nist part=xc7a100tftg256-2 period=10.00ns routed WNS=0.000ns WHS=0.046ns fmax=100.0MHz unrouted=0 LUT=37818 FF=16075 RAMB36=16 RAMB18=10 DSP=53

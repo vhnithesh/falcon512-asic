@@ -1,0 +1,32 @@
+# Simulation / synthesis outputs (kept locally; key results are copied to results/)
+build/
+xsim.dir/
+.Xil/
+*.jou
+*.pb
+*.wdb
+*.backup.*
+*.log
+!results/**/*.log
+vivado*.str
+clockInfo.txt
+webtalk*
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors / OS
+*.swp
+*~
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Proprietary PDK / foundry data must never be committed
+scl180/
+*.db
+*.lef
+*.lib
+.claude/

@@ -1,0 +1,1 @@
+falcon_verify_nist_top part=xc7a100tftg256-2 period=10.00ns routed WNS=0.205ns WHS=0.088ns fmax=100.0MHz unrouted=0 LUT=9718 FF=4817 RAMB36=0 RAMB18=4 DSP=8

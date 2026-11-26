@@ -1,0 +1,217 @@
+<mxfile host="Electron" modified="2026-09-08T15:30:00.000Z" agent="Antigravity" version="21.0.0" type="device">
+  <diagram id="Falcon512_KeyGen_IEEE" name="Falcon-512 KeyGen IEEE Architecture">
+    <mxGraphModel dx="1450" dy="450" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1450" pageHeight="450" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- BOUNDING FRAME / TITLE -->
+        <mxCell id="frame" value="" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#CBD5E1;strokeWidth=1;fillColor=#F8FAFC;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1430" height="430" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Fig. 1. Falcon-512 Pipelined Key Generation Architecture (IEEE 1450x450 Layout)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="25" y="18" width="600" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- INPUT: SEED -->
+        <mxCell id="in_seed" value="Seed Input&#xa;(48 Bytes)" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#475569;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="210" width="90" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- STAGE 1: SHAKE256 CORE -->
+        <mxCell id="b_shake" value="SHAKE-256 Core&#xa;(Keccak-f[1600])" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#7C3AED;strokeWidth=1.5;fillColor=#F5F3FF;fontColor=#5B21B6;" vertex="1" parent="1">
+          <mxGeometry x="150" y="195" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- STAGE 2: GAUSSIAN SAMPLER & NORM CHECK -->
+        <mxCell id="b_gauss" value="Discrete Gaussian&#xa;Sampler &amp; Bound" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#EFF6FF;fontColor=#1E40AF;" vertex="1" parent="1">
+          <mxGeometry x="320" y="195" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- POLYNOMIAL MEMORIES (f, g) -->
+        <mxCell id="b_ram_fg" value="Dual-Port BRAM&#xa;f, g Storage (512x8)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#D97706;strokeWidth=1.5;fillColor=#FFFBEB;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="500" y="195" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- UPPER PATH: PUBLIC KEY GENERATION (NTT & FERMAT INVERTER) -->
+        <mxCell id="grp_pub" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeColor=#94A3B8;strokeWidth=1;fillColor=#F1F5F9;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="670" y="55" width="560" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_pub" value="PUBLIC KEY PATH: h = g * f ^ (-1) mod q" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="680" y="60" width="300" height="18" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b_ntt" value="Integer NTT Core&#xa;(N=512, q=12289)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#0891B2;strokeWidth=1.5;fillColor=#ECFEFF;fontColor=#0E7490;" vertex="1" parent="1">
+          <mxGeometry x="690" y="90" width="120" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b_inv" value="Fermat Inverter&#xa;(Montgomery Exp)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#EFF6FF;fontColor=#1E40AF;" vertex="1" parent="1">
+          <mxGeometry x="840" y="90" width="120" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b_pwm" value="Pointwise Multiplier&#xa;&amp; INTT Core" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#0891B2;strokeWidth=1.5;fillColor=#ECFEFF;fontColor=#0E7490;" vertex="1" parent="1">
+          <mxGeometry x="990" y="90" width="130" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="out_pk" value="Public Key h[i]&#xa;(512 Coeffs)" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#059669;strokeWidth=1.5;fillColor=#ECFDF5;fontColor=#065F46;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="110" width="80" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- LOWER PATH: PRIVATE KEY NTRU SOLVER -->
+        <mxCell id="grp_ntru" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeColor=#94A3B8;strokeWidth=1;fillColor=#F1F5F9;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="670" y="235" width="560" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_ntru" value="PRIVATE KEY PATH: NTRU Solver (f*G - g*F = q mod x^N+1)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="680" y="240" width="370" height="18" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b_tower_desc" value="Tower Norm Engine&#xa;(1-cyc PolyMul MAC)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#EFF6FF;fontColor=#1E40AF;" vertex="1" parent="1">
+          <mxGeometry x="690" y="275" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b_xgcd" value="Base XGCD&#xa;(Degree-1)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#475569;strokeWidth=1.5;fillColor=#FFFFFF;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="845" y="290" width="85" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b_babai" value="Babai Nearest-Plane&#xa;&amp; Tower Lift" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#EFF6FF;fontColor=#1E40AF;" vertex="1" parent="1">
+          <mxGeometry x="960" y="275" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b_khat" value="FP64 Khat &amp; Div&#xa;(57-Stage Pipe)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontFamily=Helvetica;fontSize=10;fontStyle=1;strokeColor=#0891B2;strokeWidth=1.5;fillColor=#ECFEFF;fontColor=#0E7490;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="275" width="105" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- OUTPUT: PRIVATE KEY BASIS -->
+        <mxCell id="out_sk" value="Secret Key Basis&#xa;f, g, F, G (BRAM)" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;strokeColor=#059669;strokeWidth=1.5;fillColor=#ECFDF5;fontColor=#065F46;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="250" width="140" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECTORS -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="in_seed" target="b_shake" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1_lbl" value="seed" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_shake" target="b_gauss" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_lbl" value="entropy" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_gauss" target="b_ram_fg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_lbl" value="valid f, g" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Retry from Gauss to Shake -->
+        <mxCell id="e_retry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#EF4444;dashed=1;" edge="1" source="b_gauss" target="b_shake" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="390, 305", "215, 305" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_retry" value="retry" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#EF4444;fontStyle=1;" vertex="1" connectable="0" parent="e_retry">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Split to Upper (PK) Path -->
+        <mxCell id="e_up" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_ram_fg" target="b_ntt" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="650, 215", "650, 135" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_up_lbl" value="f, g" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e_up">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_ntt_inv" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_ntt" target="b_inv" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ntt_inv_lbl" value="NTT(f)" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e_ntt_inv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_inv_pwm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_inv" target="b_pwm" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inv_pwm_lbl" value="f^(-1)" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e_inv_pwm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_pwm_pk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_pwm" target="out_pk" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pwm_pk_lbl" value="h" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e_pwm_pk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Split to Lower (NTRU) Path -->
+        <mxCell id="e_down" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_ram_fg" target="b_tower_desc" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="650, 255", "650, 315" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_down_lbl" value="f, g" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e_down">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_desc_xgcd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_tower_desc" target="b_xgcd" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_desc_xgcd_lbl" value="N=1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e_desc_xgcd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_xgcd_babai" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_xgcd" target="b_babai" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_xgcd_babai_lbl" value="F0, G0" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e_xgcd_babai">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_babai_khat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_babai" target="b_khat" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_babai_khat_lbl" value="FFT" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e_babai_khat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Khat feedback to Babai -->
+        <mxCell id="e_khat_babai" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#0891B2;" edge="1" source="b_khat" target="b_babai" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="1160, 385", "1025, 385" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_khat_babai_lbl" value="k_int" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#0891B2;" vertex="1" connectable="0" parent="e_khat_babai">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Final Private Key output -->
+        <mxCell id="e_babai_out" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_babai" target="out_sk" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="1080, 245", "1250, 245", "1250, 285" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_babai_out_lbl" value="F, G" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e_babai_out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_ram_sk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#475569;" edge="1" source="b_ram_fg" target="out_sk" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="630, 235", "650, 235", "650, 220", "1260, 220", "1260, 270" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ram_sk_lbl" value="f, g" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#475569;" vertex="1" connectable="0" parent="e_ram_sk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

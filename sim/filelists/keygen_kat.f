@@ -1,0 +1,13 @@
+src/common/keccak_f1600.v
+src/common/shake256_core.v
+src/common/modq_arith.v
+src/common/ntt_engine.v
+src/sign_nist/fpr_alu.v
+src/sign_nist/fpoly_engine.v
+src/common/fp_cluster.v
+src/keygen_nist/zbez_unit.v
+src/keygen_nist/zint_engine.v
+src/keygen_nist/kg_solver.v
+src/keygen_nist/compute_h.v
+src/keygen_nist/falcon_keygen_nist.v
+sim/keygen/tb_keygen_kat.v
