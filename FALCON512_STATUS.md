@@ -61,7 +61,15 @@ and the 40-byte nonce + 48-byte signing seed, which the testbenches feed as inpu
 
 ## Not done / caveats
 
-- OOC implementation only (no I/O, no board wrapper/bitstream, not run on the CW305). Sign/keygen timing margins are ~0 ns; any change needs re-routing.
+- Verify runs on the CW305-A100 (2026-12-02): `src/board/cw305_falcon_verify_top.v` (single usb_clk domain,
+  routed WNS +0.970 ns @ 10 ns), bench `sim/board/tb_cw305_verify.v` (filelist cw305_verify.f) PASS, host
+  `scripts/board/cw305_verify.py` (cw_venv, CW 7.0): 300/300 board cases correct on KAT 0-99 (accept official
+  pair, reject 1-bit-tampered signature and message); 22.5k-28.5k cycles start->done, rejects take the
+  same cycle count as accepts. Results: results/board/cw305_verify_kat.csv. Build: scripts/board/run_build_cw305_verify.bat.
+- CW305 power capture (setup validation only; verify handles no secret): `scripts/board/cw305_sca.py`, 3000 traces x
+  25k samples fixed-vs-random message on KAT 0, constant 22,594 cycles. TVLA max|t| 83.6 (message-dependent, expected);
+  known-input HW CPA finds message byte 0 (|rho| 0.38). Summary: results/board/sca_v0_analysis.txt (raw traces not committed).
+- Sign/keygen: OOC implementation only (not on the board; each ~40k LUT, timing margins ~0 ns; any change needs re-routing).
 - Keygen takes ~10-13M cycles (~0.1 s at 100 MHz). Signing takes ~2.25M cycles on a single shared FP ALU.
 - `zint_engine` uses 512-word product and 256-word operand buffers and an 8K-word RAM (liveness-packed solver memory map, see FALCON512_SIGNOFF.md); `zinv_unit` supports up to 128 limbs (Falcon-512 needs 106). Sized for Falcon-512 only.
 - Fault/side-channel hardening (constant time, masking) is out of scope; the FP ALU follows the constant-time reference structure but this is not verified.

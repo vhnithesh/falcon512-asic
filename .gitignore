@@ -8,6 +8,9 @@ xsim.dir/
 *.backup.*
 *.log
 !results/**/*.log
+# Raw power traces (tens of MB, regenerate with scripts/board/cw305_sca.py); analysis outputs are kept
+results/board/sca_v0.npz
+results/board/sca_pilot.npz
 vivado*.str
 clockInfo.txt
 webtalk*

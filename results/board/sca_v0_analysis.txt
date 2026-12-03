@@ -1,0 +1,37 @@
+3000 traces x 25000 samples; fixed=1521 random=1479; fixed accepts 1521, cycles min/max 22594/22594
+TVLA: max|t| all=83.6 (at 224), points |t|>4.5 in both halves: 2777/25000, first 181, last 23397
+max|t| per 1000 samples: 84 40 11 16 13 13 12 15 15 17 13 15 15 14 14 14 14 15 13 19 15 12 16 14 2
+CPA (HW of message byte, 1479 traces, significance |rho|>0.117):
+  byte  0: max|rho|=0.382 at sample 180  *
+  byte  1: max|rho|=0.073 at sample 285
+  byte  2: max|rho|=0.078 at sample 21068
+  byte  3: max|rho|=0.069 at sample 186
+  byte  4: max|rho|=0.106 at sample 188
+  byte  5: max|rho|=0.101 at sample 191
+  byte  6: max|rho|=0.050 at sample 396
+  byte  7: max|rho|=0.082 at sample 1086
+  byte  8: max|rho|=0.084 at sample 197
+  byte  9: max|rho|=0.055 at sample 378
+  byte 10: max|rho|=0.079 at sample 201
+  byte 11: max|rho|=0.075 at sample 203
+  byte 12: max|rho|=0.088 at sample 8059
+  byte 13: max|rho|=0.056 at sample 1518
+  byte 14: max|rho|=0.069 at sample 104
+  byte 15: max|rho|=0.090 at sample 21553
+  byte 16: max|rho|=0.064 at sample 226
+  byte 17: max|rho|=0.108 at sample 16273
+  byte 18: max|rho|=0.101 at sample 3253
+  byte 19: max|rho|=0.085 at sample 17838
+  byte 20: max|rho|=0.100 at sample 221
+  byte 21: max|rho|=0.078 at sample 224
+  byte 22: max|rho|=0.071 at sample 9780
+  byte 23: max|rho|=0.078 at sample 18877
+  byte 24: max|rho|=0.083 at sample 17149
+  byte 25: max|rho|=0.074 at sample 272
+  byte 26: max|rho|=0.099 at sample 8627
+  byte 27: max|rho|=0.099 at sample 19092
+  byte 28: max|rho|=0.081 at sample 242
+  byte 29: max|rho|=0.072 at sample 16584
+  byte 30: max|rho|=0.122 at sample 242  *
+  byte 31: max|rho|=0.074 at sample 13300
+  byte 32: max|rho|=0.184 at sample 247  *
